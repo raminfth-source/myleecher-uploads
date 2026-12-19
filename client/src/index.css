@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #050d1b;
+  color: #f4f8ff;
+  font-family: Inter, Vazirmatn, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+html[dir='rtl'] body {
+  font-family: Vazirmatn, Inter, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(32, 213, 245, 0.28);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050d1b;
+}
+::-webkit-scrollbar-thumb {
+  background: #14263f;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1d3a5f;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .label {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent;
+  }
+
+  .h1 {
+    @apply text-[clamp(2.1rem,5vw,3.85rem)] font-bold leading-[1.07] tracking-[-0.025em];
+  }
+
+  .h2 {
+    @apply text-[clamp(1.6rem,3.1vw,2.45rem)] font-bold leading-[1.16] tracking-[-0.02em];
+  }
+
+  .h3 {
+    @apply text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em];
+  }
+
+  .body-text {
+    @apply text-[15px] leading-[1.85] text-muted;
+  }
+
+  .card {
+    @apply relative rounded-2xl border border-white/[0.08] bg-card/80 backdrop-blur-sm;
+    box-shadow: 0 24px 70px -50px rgba(0, 0, 0, 0.95);
+  }
+
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-accent/35;
+  }
+
+  .hairline {
+    @apply border-white/[0.08];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[13.5px] font-semibold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-midnight disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-midnight hover:bg-[#57e2fb] hover:shadow-[0_16px_40px_-16px_rgba(32,213,245,0.75)];
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/[0.03] text-ink hover:border-accent/50 hover:bg-accent/[0.08];
+  }
+
+  .btn-soft {
+    @apply btn border border-accent/25 bg-accent/[0.08] text-accent hover:bg-accent/[0.14];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-muted;
+  }
+
+  .chip-accent {
+    @apply chip border-accent/30 bg-accent/[0.08] text-accent;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-[#061324] px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/50 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/30;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted/80;
+  }
+
+  .nav-link {
+    @apply relative inline-flex items-center py-2 text-[13.5px] font-medium text-muted transition-colors hover:text-ink;
+  }
+
+  .nav-link-active {
+    @apply text-ink;
+  }
+}
+
+/* ---------- ambient neuroscience background ---------- */
+.neural-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 78% 22%, rgba(32, 213, 245, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 8%, rgba(22, 139, 255, 0.12), transparent 45%),
+    linear-gradient(to bottom, rgba(5, 13, 27, 0) 55%, #050d1b 100%);
+}
+
+.neural-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(to right, rgba(32, 213, 245, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 213, 245, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 20%, transparent 78%);
+}
+
+.image-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(5, 13, 27, 0.15) 0%, rgba(5, 13, 27, 0.72) 62%, #050d1b 100%);
+}
+
+.ring-soft {
+  box-shadow: inset 0 0 0 1px rgba(32, 213, 245, 0.16), 0 30px 90px -60px rgba(32, 213, 245, 0.9);
+}
+
+/* ---------- reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-pulseSoft {
+    animation: none !important;
+  }
+}
+
+/* ---------- long-form scientific reading ---------- */
+.article-prose {
+  @apply text-[16.5px] leading-[1.92] text-[#C7D5E6];
+}
+.article-prose > * + * {
+  @apply mt-5;
+}
+.article-prose h2 {
+  @apply mt-12 mb-1 text-[1.55rem] font-bold leading-snug text-ink;
+}
+.article-prose h3 {
+  @apply mt-9 mb-1 text-[1.15rem] font-semibold leading-snug text-ink;
+}
+.article-prose ul {
+  @apply list-disc space-y-2 ps-6;
+}
+.article-prose ol {
+  @apply list-decimal space-y-2 ps-6;
+}
+.article-prose li::marker {
+  color: rgba(32, 213, 245, 0.7);
+}
+.article-prose strong {
+  @apply font-semibold text-ink;
+}
+.article-prose em {
+  @apply italic;
+}
+.article-prose a {
+  @apply text-accent underline decoration-accent/40 underline-offset-4 transition hover:decoration-accent;
+}
+.article-prose blockquote {
+  @apply rounded-2xl border border-accent/25 bg-accent/[0.06] px-6 py-5 text-[15.5px] leading-[1.8] text-ink;
+}
+.article-prose blockquote p {
+  @apply m-0;
+}
+.article-prose table {
+  @apply my-7 w-full border-collapse overflow-hidden rounded-xl text-[13.5px];
+}
+.article-prose thead {
+  @apply bg-white/[0.04];
+}
+.article-prose th {
+  @apply border-b border-white/10 px-4 py-3 text-start font-semibold text-ink;
+}
+.article-prose td {
+  @apply border-b border-white/[0.06] px-4 py-3 align-top text-muted;
+}
+.article-prose code {
+  @apply rounded bg-white/[0.07] px-1.5 py-0.5 text-[13px] text-accent;
+}
+.article-prose hr {
+  @apply my-10 border-white/10;
+}
+
+/* ---------- RTL fine tuning ---------- */
+html[dir='rtl'] .flip-x {
+  transform: scaleX(-1);
+}
+
+/* ---------- print / CV document ---------- */
+@media print {
+  @page {
+    margin: 14mm 16mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #101828 !important;
+  }
+  .print-doc {
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .print-section {
+    break-inside: avoid;
+  }
+}

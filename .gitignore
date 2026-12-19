@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+*.log
+
+# uploaded media lives in a compose volume; keep the folder in git
+server/uploads/*
+!server/uploads/.gitkeep
