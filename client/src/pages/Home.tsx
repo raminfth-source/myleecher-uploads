@@ -75,6 +75,27 @@ export default function Home() {
   const services = useApi<any[]>('/public/services');
   const cv = useApi<{ skills: any[] }>('/public/cv');
 
+  const [heroOffset, setHeroOffset] = React.useState(0);
+
+  React.useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setHeroOffset(Math.min(window.scrollY * 0.08, 34));
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   useSeo({
     title: pick(settings.site_title_en, settings.site_title_fa) || 'Ramin Fathian',
     description: pick(settings.site_description_en, settings.site_description_fa),
@@ -149,13 +170,17 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative hidden justify-center lg:flex">
-            <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_45%,rgba(32,213,245,0.22),transparent_62%)] blur-2xl" />
+          <div
+            className="relative hidden justify-center lg:flex"
+            style={{ transform: `translate3d(0, ${heroOffset}px, 0)`, willChange: 'transform' }}
+          >
+            <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_40%,rgba(32,213,245,0.26),transparent_62%)] blur-2xl" />
+            <div aria-hidden className="absolute bottom-4 left-1/2 -z-10 h-40 w-[72%] -translate-x-1/2 rounded-[50%] bg-accent/20 blur-3xl" />
             <img
-              src={profile?.secondary_image_url || '/images/brain-hero.jpg'}
-              alt={isFa ? 'تصویرسازی سه‌بعدی مغز با اتصالات عصبی' : 'Three-dimensional render of a brain with glowing neural connections'}
-              className="w-full max-w-[520px] animate-float rounded-[2rem] object-cover ring-1 ring-accent/15"
-              style={{ maskImage: 'radial-gradient(circle at 50% 50%, #000 55%, transparent 78%)' }}
+              src="/images/hero-portrait.webp"
+              alt={isFa ? 'پرترهٔ رامین فتحیان، پزشک و پژوهشگر' : 'Portrait of Ramin Fathian, physician and researcher'}
+              className="w-full max-w-[560px] object-contain drop-shadow-[0_40px_80px_rgba(0,0,0,0.6)]"
+              style={{ maskImage: 'linear-gradient(to bottom, #000 88%, transparent 100%)' }}
             />
           </div>
         </div>
@@ -177,9 +202,9 @@ export default function Home() {
               <div className="grid gap-0 lg:grid-cols-[260px_1fr_260px]">
                 <div className="relative min-h-[220px] overflow-hidden bg-navy lg:min-h-full">
                   <img
-                    src={profile?.portrait_url || '/images/head-neural.jpg'}
-                    alt={isFa ? 'پرترهٔ علمی' : 'Scientific portrait'}
-                    className="h-full w-full object-cover opacity-90"
+                    src="/images/about-portrait.jpg"
+                    alt={isFa ? 'رامین فتحیان در برابر برج خلیفه' : 'Ramin Fathian in front of the Burj Khalifa'}
+                    className="h-full w-full object-cover object-[50%_38%]"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent to-card/40 lg:to-card" />
