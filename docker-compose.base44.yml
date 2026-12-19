@@ -1,0 +1,102 @@
+name: base44
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app_dev_password
+      POSTGRES_DB: platform
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d platform"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    restart: on-failure
+
+  migrate:
+    image: node:22-alpine
+    working_dir: /app/server
+    volumes:
+      - ${BASE44_PROJECT_ROOT}:/app
+      - api_node_modules:/app/server/node_modules
+      - uploads_data:/app/server/uploads
+    env_file:
+      - path: ./.env.base44-defaults
+        required: false
+      - path: /run/base44/app.env
+        required: false
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgres://app:app_dev_password@db:5432/platform
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-ec", "npm install --no-audit --no-fund && node src/migrate.js"]
+    restart: "no"
+
+  api:
+    image: node:22-alpine
+    working_dir: /app/server
+    volumes:
+      - ${BASE44_PROJECT_ROOT}:/app
+      - api_node_modules:/app/server/node_modules
+      - uploads_data:/app/server/uploads
+    env_file:
+      - path: ./.env.base44-defaults
+        required: false
+      - path: /run/base44/app.env
+        required: false
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgres://app:app_dev_password@db:5432/platform
+      - PORT=4000
+      - UPLOAD_DIR=/app/server/uploads
+      - BASE44_PREVIEW_MODE
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    command: ["sh", "-ec", "npm install --no-audit --no-fund && exec node --watch src/index.js"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000/api/health >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 90s
+    restart: on-failure
+
+  web:
+    image: node:22-alpine
+    working_dir: /app/client
+    volumes:
+      - ${BASE44_PROJECT_ROOT}:/app
+      - web_node_modules:/app/client/node_modules
+    environment:
+      - NODE_ENV=development
+      - BASE44_PREVIEW_MODE
+      - BASE44_PUBLIC_HOST_SUFFIX
+      - BASE44_SANDBOX_HOST_DOMAIN
+      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
+    ports:
+      - "3000:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["sh", "-ec", "npm install --no-audit --no-fund && exec npm run dev -- --host 0.0.0.0 --port 5173"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5173/api/health >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 120s
+    restart: on-failure
+
+volumes:
+  db_data:
+  api_node_modules:
+  web_node_modules:
+  uploads_data:

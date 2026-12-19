@@ -1,0 +1,17 @@
+{
+  "previewPort": 3000,
+  "healthPath": "/",
+  "startCommand": "docker compose -f docker-compose.base44.yml up -d",
+  "secrets": [
+    {
+      "name": "JWT_SECRET",
+      "description": "Signing key for administrator sessions. Optional in development: a random key is generated per API process when unset (sessions reset on restart).",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "ADMIN_PASSWORD",
+      "description": "Password for the seeded administrator account admin@raminfathian.com. Optional in development: the default dev password is documented in AGENTS.md.",
+      "requiredAtBoot": false
+    }
+  ]
+}
